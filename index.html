@@ -37,7 +37,9 @@ a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
   <p>팝콘D플레이 상세 페이지로 열려요. 거기서 "예약" 버튼을 눌러 진행하세요.</p>
   <div class="btns">
     <a class="b main" href="https://www.popcondplay.com/reserve/view/121" target="_blank" rel="noopener">클리닉 예약 페이지 새 창으로 열기</a>
+    <a class="b alt" id="popconApp" href="https://apps.apple.com/kr/app/id6778278444" hidden>팝콘D플레이 앱으로 열기 (아이폰)</a>
   </div>
+  <p id="popconNote" hidden style="margin-top:8px">앱이 안 열리면 App Store의 앱 페이지로 넘어가요. 앱에서는 홈 → "[입장사전예약] 치이카와 클리닉 팝업스토어"를 눌러주세요.</p>
 </section>
 <script>
 {
@@ -61,6 +63,21 @@ a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
     </div></div>`;
   }).join("");
   document.getElementById("days").innerHTML = html;
+  // 팝콘D플레이 앱(아이폰 전용): 앱 주소를 시도하고, 안 열리면 App Store로
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    const btn = document.getElementById("popconApp");
+    const note = document.getElementById("popconNote");
+    btn.hidden = false; note.hidden = false;
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const store = btn.getAttribute("href");
+      let left = false;
+      const onHide = () => { left = true; };
+      document.addEventListener("visibilitychange", onHide, { once: true });
+      setTimeout(() => { if (!left && document.visibilityState === "visible") location.href = store; }, 1500);
+      location.href = "popcondplay://";
+    });
+  }
 }
 </script>
 </body>
