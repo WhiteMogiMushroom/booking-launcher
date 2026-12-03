@@ -20,6 +20,9 @@ a.main{background:var(--pink);color:#2a1b1f}
 a.alt{border:1.5px solid var(--pink);color:inherit}
 a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
 .note{font-size:13px;opacity:.75;margin-top:18px}
+.clinic{margin-top:28px;padding-top:18px;border-top:2px dashed var(--line)}
+.clinic h2{font-size:18px;margin:0 0 4px}
+.clinic p{margin:0 0 10px;font-size:14px;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,6 +32,13 @@ a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
 <div class="env" id="env">확인 중…</div>
 <div id="days"></div>
 <p class="note">"운영하지 않는 예매페이지"가 뜨면 아직 예약이 닫힌 상태예요. 그 탭은 닫고 이 화면에서 버튼을 다시 눌러주세요.</p>
+<section class="clinic">
+  <h2>치이카와 클리닉 팝업 (더현대 서울)</h2>
+  <p>팝콘D플레이 상세 페이지로 열려요. 거기서 "예약" 버튼을 눌러 진행하세요.</p>
+  <div class="btns">
+    <a class="b main" href="https://www.popcondplay.com/reserve/view/121" target="_blank" rel="noopener">클리닉 예약 페이지 새 창으로 열기</a>
+  </div>
+</section>
 <script>
 {
   const base = "https://m.booking.naver.com/booking/12/bizes/1595334/items/8255196?startDateTime=";
