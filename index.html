@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>치이카와 용산 예약 열기</title>
+<style>
+/* 카톡에서 받은 링크를 로그인된 브라우저/네이버 앱으로 넘기는 버튼 모음 */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1b1416);--ink:light-dark(#2a1b1f,#f6e9ec);--pink:#f48fb1;--card:light-dark(#ffffff,#2a2023);--line:light-dark(#f2d3dc,#43323a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 16px;font-size:14px;opacity:.75}
+.env{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.day h2{font-size:18px;margin:0 0 10px}
+.btns{display:grid;gap:8px}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 12px;border-radius:12px;min-height:48px}
+a.main{background:var(--pink);color:#2a1b1f}
+a.alt{border:1.5px solid var(--pink);color:inherit}
+a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
+.note{font-size:13px;opacity:.75;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>치이카와샵 용산점 예약</h1>
+<p class="sub">날짜 버튼을 누르면 예약 페이지가 새 탭으로 열려요.</p>
+<div class="env" id="env">확인 중…</div>
+<div id="days"></div>
+<p class="note">"운영하지 않는 예매페이지"가 뜨면 아직 예약이 닫힌 상태예요. 그 탭은 닫고 이 화면에서 버튼을 다시 눌러주세요.</p>
+<script>
+{
+  const base = "https://m.booking.naver.com/booking/12/bizes/1595334/items/8255196?startDateTime=";
+  const days = [["2026-12-04","12월 4일 (금)"],["2026-12-05","12월 5일 (토)"],["2026-12-06","12월 6일 (일)"]];
+  const ua = navigator.userAgent;
+  const inKakao = /KAKAOTALK/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  document.getElementById("env").textContent = inKakao
+    ? "지금 카카오톡 안이라 로그인이 안 돼 있을 수 있어요. 이 화면을 크롬·사파리로 먼저 연 뒤 쓰는 걸 권해요."
+    : "이 화면은 열어두고, 버튼을 누를 때마다 예약 페이지가 새 탭으로 열려요. 오류가 뜨면 그 탭만 닫고 다시 누르세요.";
+  const enc = encodeURIComponent;
+  const html = days.map(([d, label]) => {
+    const url = base + enc(d + "T00:00:00+09:00");
+    const external = "kakaotalk://web/openExternal?url=" + enc(url);
+    const naverApp = "naversearchapp://inappbrowser?url=" + enc(url) + "&target=new&version=6";
+    return `<div class="day"><h2>${label}</h2><div class="btns">
+      <a class="b main" href="${url}" target="_blank" rel="noopener">새 창으로 열기</a>
+      <a class="b alt" href="${naverApp}">네이버 앱으로 열기</a>
+      ${inKakao ? `<a class="b plain" href="${external}">카톡 밖 브라우저로 열기</a>` : ""}
+    </div></div>`;
+  }).join("");
+  document.getElementById("days").innerHTML = html;
+}
+</script>
+</body>
+</html>
