@@ -8,17 +8,24 @@
 /* 카톡에서 받은 링크를 로그인된 브라우저/네이버 앱으로 넘기는 버튼 모음 */
 :root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1b1416);--ink:light-dark(#2a1b1f,#f6e9ec);--pink:#f48fb1;--card:light-dark(#ffffff,#2a2023);--line:light-dark(#f2d3dc,#43323a)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:20px 16px 40px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:560px;margin:0 auto;padding:20px 16px 40px;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 h1{font-size:22px;margin:0 0 4px}
 p.sub{margin:0 0 16px;font-size:14px;opacity:.75}
 .env{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .day h2{font-size:18px;margin:0 0 10px}
 .btns{display:grid;gap:8px}
-a.b{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 12px;border-radius:12px;min-height:48px}
+a.b{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;min-height:52px;touch-action:manipulation;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+a.b:active{transform:scale(.98)}
+a.b:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 a.main{background:var(--pink);color:#2a1b1f}
 a.alt{border:1.5px solid var(--pink);color:inherit}
-a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
+a.plain{font-weight:500;font-size:14px;color:inherit;padding:8px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.past h2{opacity:.75}
+.past h2 span{font-size:13px;font-weight:500;margin-left:6px}
+.past a.main{background:none;border:1.5px solid var(--line);color:inherit}
+.past a.alt{border-color:var(--line)}
 .note{font-size:13px;opacity:.75;margin-top:18px}
 .clinic{margin-top:28px;padding-top:18px;border-top:2px dashed var(--line)}
 .clinic h2{font-size:18px;margin:0 0 4px}
@@ -56,10 +63,11 @@ a.plain{font-weight:500;font-size:14px;color:inherit;opacity:.7;padding:8px}
     const url = base + enc(d + "T00:00:00+09:00");
     const external = "kakaotalk://web/openExternal?url=" + enc(url);
     const naverApp = "naversearchapp://inappbrowser?url=" + enc(url) + "&target=new&version=6";
-    return `<div class="day"><h2>${label}</h2><div class="btns">
-      <a class="b main" href="${url}" target="_blank" rel="noopener">새 창으로 열기</a>
-      <a class="b alt" href="${naverApp}">네이버 앱으로 열기</a>
-      ${inKakao ? `<a class="b plain" href="${external}">카톡 밖 브라우저로 열기</a>` : ""}
+    const past = Date.now() >= Date.parse(d + "T00:00:00+09:00") + 864e5; // 한국 시간으로 그날이 끝나면 지난 날짜
+    return `<div class="day${past ? " past" : ""}"><h2>${label}${past ? "<span>지난 날짜</span>" : ""}</h2><div class="btns">
+      <a class="b main" href="${url}" aria-label="${label} 새 창으로 열기" target="_blank" rel="noopener">새 창으로 열기</a>
+      <a class="b alt" href="${naverApp}" aria-label="${label} 네이버 앱으로 열기">네이버 앱으로 열기</a>
+      ${inKakao ? `<a class="b plain" href="${external}" aria-label="${label} 카톡 밖 브라우저로 열기">카톡 밖 브라우저로 열기</a>` : ""}
     </div></div>`;
   }).join("");
   document.getElementById("days").innerHTML = html;
